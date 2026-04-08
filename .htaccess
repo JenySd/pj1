@@ -1,0 +1,10 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 1. Nếu người dùng truy cập vào thư mục gốc, tự động chuyển vào public/
+    RewriteRule ^$ public/ [L]
+
+    # 2. Nếu người dùng truy cập một đường dẫn bất kỳ, chuyển vào public/đường-dẫn-đó
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

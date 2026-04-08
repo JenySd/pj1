@@ -1,0 +1,15 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Ngăn chặn việc duyệt thư mục
+    Options -Indexes
+
+    # Nếu yêu cầu KHÔNG PHẢI là một file có thật (như hình ảnh, css, js)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    # Và KHÔNG PHẢI là một thư mục có thật
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Thì chuyển hướng tất cả về index.php
+    # QSA giúp giữ lại các tham số trên URL (?action=...)
+    RewriteRule ^(.*)$ index.php [L,QSA]
+</IfModule>
